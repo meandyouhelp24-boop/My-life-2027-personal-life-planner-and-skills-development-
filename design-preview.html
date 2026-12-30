@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>MY LIFE 2027 - Design Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;700&family=Outfit:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Jost:wght@400;500;600&family=Space+Grotesk:wght@400;700&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600&family=Young+Serif&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#cfcbd6;font-family:system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:30;background:#111;color:#fff;padding:.55rem .8rem;display:flex;gap:.5rem;align-items:center}
+.bar b{flex:1;font-size:.95rem;letter-spacing:.02em}
+.bar button{min-width:44px;min-height:40px;border-radius:10px;border:1px solid #555;background:#222;color:#fff;font-size:1rem}
+#chips{position:sticky;top:56px;z-index:29;display:flex;gap:.4rem;overflow-x:auto;padding:.5rem .6rem;background:#111;scrollbar-width:none}
+#chips button{flex:none;min-height:40px;padding:0 .9rem;border-radius:999px;border:1px solid #555;background:#1c1c1c;color:#ddd;font-size:.85rem}
+#chips button[aria-current=true]{background:#fff;color:#111;font-weight:700}
+#stage{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--body),system-ui,sans-serif;padding:1.2rem 1.1rem 7rem;transition:background .4s,color .4s}
+#stage.fade>*{animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2,h3,.head{font-family:var(--head),serif;line-height:1.05}
+.kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--a2);margin-bottom:.4rem}
+.btn{min-height:44px;border-radius:999px;border:0;padding:.65rem 1.2rem;font:600 1rem var(--body),sans-serif;background:var(--a1);color:var(--on1);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:none}
+button:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.pn{background:var(--pn);color:var(--onpn);border-radius:18px;padding:1rem}
+.sp{height:1.1rem}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 .9rem;border-radius:999px;border:1.5px solid var(--a1);background:transparent;color:var(--ink);font:500 .85rem var(--body);margin:0 .3rem .4rem 0}
+.chip[aria-pressed=true]{background:var(--a1);color:var(--on1)}
+.row{display:flex;align-items:center;gap:.7rem;min-height:48px;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent);width:100%;background:none;border-top:0;border-left:0;border-right:0;color:inherit;font:inherit;text-align:left}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--a1);flex:none;display:grid;place-items:center;font-size:.8rem;color:var(--on1)}
+.on .tick{background:var(--a1)}
+.on .lbl{text-decoration:line-through;opacity:.6}
+.skp .lbl{opacity:.55;font-style:italic}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:.7rem;width:min(460px,94vw);display:flex;background:var(--navbg,#222);border-radius:999px;padding:.3rem;z-index:25;box-shadow:0 6px 20px #0006}
+.nav span{flex:1;text-align:center;font:600 .72rem var(--body),sans-serif;color:var(--navfg,#ccc);padding:.8rem 0;border-radius:999px}
+.nav span.me{background:var(--a1);color:var(--on1)}
+.info{max-width:480px;margin:0 auto;background:#fff;padding:1rem;font:.85rem system-ui}
+.sw{display:flex;gap:.3rem;margin:.5rem 0}.sw i{flex:1;height:34px;border-radius:6px;border:1px solid #0003}
+.info table{width:100%;border-collapse:collapse;margin-top:.5rem}.info td{padding:.25rem 0;border-bottom:1px solid #eee}
+.m-tile{background-image:linear-gradient(45deg,color-mix(in srgb,var(--a2) 35%,transparent) 25%,transparent 25%,transparent 75%,color-mix(in srgb,var(--a2) 35%,transparent) 75%),linear-gradient(45deg,color-mix(in srgb,var(--a2) 35%,transparent) 25%,transparent 25%,transparent 75%,color-mix(in srgb,var(--a2) 35%,transparent) 75%);background-size:36px 36px;background-position:0 0,18px 18px}
+.m-grid{background-image:linear-gradient(color-mix(in srgb,var(--on1) 25%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--on1) 25%,transparent) 1px,transparent 1px);background-size:22px 22px}
+.m-stripes{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--a2) 45%,transparent) 0 10px,transparent 10px 24px)}
+.m-dots{background-image:radial-gradient(color-mix(in srgb,var(--a2) 55%,transparent) 2px,transparent 2.5px);background-size:16px 16px}
+.m-rays{background-image:repeating-conic-gradient(from 0deg at 85% 90%,color-mix(in srgb,var(--a2) 40%,transparent) 0 8deg,transparent 8deg 16deg)}
+.m-glass{background-image:conic-gradient(from 30deg at 50% 60%,var(--a2),var(--a3),var(--a1),var(--a2));opacity:.9}
+.big{font-size:4.2rem;font-weight:700;line-height:.9}
+.bar2{height:10px;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden}.bar2>i{display:block;height:100%;background:var(--a1);border-radius:9px;transition:width .6s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><button id="prev" aria-label="Previous design">&#8249;</button><b id="ttl">MY LIFE 2027 - Design Preview</b><button id="next" aria-label="Next design">&#8250;</button><button id="mode" aria-label="Switch Today light or dark">&#9790;</button></div>
+<div id="chips" role="tablist"></div>
+<main id="stage"></main>
+<div class="nav" id="nav"><span>Today</span><span>Plan</span><span>Learn</span><span>Grow</span><span class="me">Me</span></div>
+<section class="info" id="info"></section>
+<script>
+const $=s=>document.querySelector(s);
+const T={
+today:{n:"Today",id:"Midnight Editorial",h:"Fraunces",b:"DM Sans",c:{bg:"#1B1230",ink:"#F6EDE3",a1:"#FF5A47",on1:"#1B1230",a2:"#FFB627",a3:"#8E74FF",pn:"#2A1D45",onpn:"#F6EDE3"},nav:["#2A1D45","#CFC3E8"]},
+care:{n:"Care",id:"Bathhouse Tile",h:"Young Serif",b:"Outfit",c:{bg:"#12424F",ink:"#F3EEE8",a1:"#E8A598",on1:"#12424F",a2:"#C9A15B",a3:"#7FC4C9",pn:"#1B5666",onpn:"#F3EEE8"},nav:["#0C2F39","#BFE0E3"],m:"m-tile",k:"Personal care",t:"Wash day, your way",p:"Flexible routines for hair, skin, teeth and space. Nothing is forced onto a fixed day.",items:[["Hair: wash and condition","Every 7-10 days"],["Skin: evening routine","Daily"],["Bedding change","Fortnightly"]],lay:"list",cta:"Start a routine"},
+academy:{n:"Academy",id:"Terracotta & Indigo",h:"Playfair Display",b:"Outfit",c:{bg:"#F7E3D3",ink:"#26225B",a1:"#B8502F",on1:"#FFFFFF",a2:"#F2B134",a3:"#1F7A8C",pn:"#26225B",onpn:"#F7E3D3"},nav:["#26225B","#D9CFE8"]},
+habits:{n:"Habits",id:"Sunrise Print",h:"Fraunces",b:"DM Sans",c:{bg:"#3A1747",ink:"#FFF0E0",a1:"#FF6B4A",on1:"#2A0F34",a2:"#FFC247",a3:"#B58CFF",pn:"#54265F",onpn:"#FFF0E0"},nav:["#54265F","#E7CFF5"],m:"m-rays",k:"Habits & routines",t:"Small things, most days",p:"Complete, skip or reschedule. A skipped habit is a choice, not a failure.",items:[["Morning routine","Done 5 of 7"],["Read 10 pages","Done 3 of 5"],["Evening skincare","Skipped Tue"]],lay:"list",cta:"Add a habit"},
+planner:{n:"Planner",id:"Kiln & Cobalt",h:"Newsreader",b:"Inter",c:{bg:"#FFF1C9",ink:"#1E1E2E",a1:"#2B59C3",on1:"#FFFFFF",a2:"#B5472A",a3:"#F2B134",pn:"#1E1E2E",onpn:"#FFF1C9"},nav:["#1E1E2E","#CCCCCC"]},
+reading:{n:"Reading",id:"Library Lacquer",h:"Libre Caslon Text",b:"Source Sans 3",c:{bg:"#3B0F1A",ink:"#F2E8D5",a1:"#C9A24D",on1:"#3B0F1A",a2:"#E7D7B0",a3:"#C45A68",pn:"#54202B",onpn:"#F2E8D5"},nav:["#2A0A12","#E7D7B0"],m:"m-stripes",k:"Reading & library",t:"Currently reading",p:"Page targets, favourite passages and a shelf for everything you have saved.",items:[["Book one","112 of 240 pages"],["Today's target","12 pages"],["Saved passages","7"]],lay:"shelf",cta:"Log pages"},
+faith:{n:"Faith",id:"Stained Glass",h:"Cormorant Garamond",b:"Jost",c:{bg:"#141B4D",ink:"#FBF4E4",a1:"#F2B84B",on1:"#141B4D",a2:"#A06CD5",a3:"#6FA8FF",pn:"#1F2A6E",onpn:"#FBF4E4"},nav:["#0C1236","#C9D3FF"],m:"m-glass",k:"Today's verse",t:"Be still, and know that I am God.",p:"Psalm 46:10 - sample text for the preview. The real app will use a licensed or public-domain translation.",items:[],lay:"verse",cta:"Morning reading"},
+money:{n:"Money",id:"Ledger Modern",h:"IBM Plex Serif",b:"IBM Plex Sans",c:{bg:"#1D2152",ink:"#F5F2EA",a1:"#F2B134",on1:"#1D2152",a2:"#2EA7A0",a3:"#8FA2FF",pn:"#2A3070",onpn:"#F5F2EA"},nav:["#141842","#C9D0FF"],k:"Savings",t:"Tablet fund",p:"Only real deposits are recorded. No weekly assumptions.",items:[["Deposit","+ EUR 20"],["Gift received","+ EUR 10"],["Deposit","+ EUR 11"]],lay:"ledger",num:41,goal:97,cta:"Add a deposit"},
+projects:{n:"Projects",id:"Blueprint Studio",h:"Space Grotesk",b:"Space Mono",c:{bg:"#F4F1EA",ink:"#1A1D26",a1:"#FF5F1F",on1:"#1A1D26",a2:"#1F3FD1",a3:"#5B6270",pn:"#1F3FD1",onpn:"#FFFFFF"},nav:["#1A1D26","#E8E4DA"],m:"m-grid",k:"Projects",t:"FridgeSnap",p:"Goals, tasks, deadlines, notes, links and photo evidence in one workspace.",items:[["Sketch the first screen","Done"],["Write feature list","In progress"],["Show a friend","Next"]],lay:"list",cta:"New project"},
+skills:{n:"Skills",id:"Gallery Pop",h:"Space Grotesk",b:"Space Grotesk",c:{bg:"#F2F0EA",ink:"#111111",a1:"#1F3FD1",on1:"#FFFFFF",a2:"#FF7A1A",a3:"#D6246E",pn:"#111111",onpn:"#F2F0EA"},nav:["#111111","#BBBBBB"]},
+wardrobe:{n:"Wardrobe",id:"Jewel Boutique",h:"Cormorant Garamond",b:"Jost",c:{bg:"#4A0E2E",ink:"#F4EFE6",a1:"#D4A24C",on1:"#4A0E2E",a2:"#9DB4E8",a3:"#B58AD6",pn:"#5E1A40",onpn:"#F4EFE6"},nav:["#340922","#D4A24C"]},
+outfit:{n:"Outfit",id:"Jewel Boutique (light)",h:"Cormorant Garamond",b:"Jost",c:{bg:"#F4EFE6",ink:"#2A0A1C",a1:"#4A0E2E",on1:"#F4EFE6",a2:"#B8862F",a3:"#12355B",pn:"#FFFFFF",onpn:"#2A0A1C"},nav:["#4A0E2E","#F4EFE6"],m:"m-dots",k:"Outfit studio",t:"Saturday market",p:"Combine pieces on a canvas. Swap any item. Save, name and favourite.",items:["#12355B","#F4EFE6","#7B3FA0","#D4A24C","#4A0E2E","#C8523A"],lay:"board",cta:"Save outfit"},
+colour:{n:"Colour",id:"Paint Chip",h:"Jost",b:"Space Mono",c:{bg:"#FAFAF7",ink:"#15151A",a1:"#15151A",on1:"#FFFFFF",a2:"#C2410C",a3:"#1D6F94",pn:"#FFFFFF",onpn:"#15151A"},nav:["#15151A","#DDDDDD"],k:"Colour studio",t:"Navy + rust",p:"Complementary: blue and orange sit opposite on the colour wheel, so each makes the other look stronger.",items:["#12355B","#C2410C","#F3E3C3","#2C7A7B","#E9C46A","#8E3B46"],lay:"board",cta:"Find matches"},
+style:{n:"Style",id:"Gallery Pop (fashion)",h:"Instrument Serif",b:"Space Grotesk",c:{bg:"#111111",ink:"#F2F0EA",a1:"#E0457F",on1:"#111111",a2:"#4F6BFF",a3:"#FF7A1A",pn:"#1D1D1D",onpn:"#F2F0EA"},nav:["#1D1D1D","#BBBBBB"],m:"m-stripes",k:"Style discovery",t:"Minimalist, today",p:"Try a look without committing to it. Save what you like.",items:["#F2F0EA","#1F3FD1","#111111","#FF7A1A","#D6246E","#8A8A8A"],lay:"board",cta:"Save this look"},
+monthly:{n:"Monthly",id:"Botanical Plate",h:"Fraunces",b:"DM Sans",c:{bg:"#F7EBCB",ink:"#1F2A22",a1:"#D8452B",on1:"#FFFFFF",a2:"#8A5A00",a3:"#3D6B4F",pn:"#1F2A22",onpn:"#F7EBCB"},nav:["#1F2A22","#F7EBCB"],m:"m-dots",k:"Plate no. 1 - January",t:"Try growing something",p:"A suggestion, never a rule. Pick it up, swap it or skip it.",items:[["Watch: seed basics","10 min"],["Plant one pot","Optional"],["Photo in week 3","Optional"]],lay:"list",cta:"Explore this month"},
+garden:{n:"Garden",id:"Greenhouse Glass",h:"Fraunces",b:"DM Sans",c:{bg:"#0E1236",ink:"#EAF2FF",a1:"#7ED38A",on1:"#0E1236",a2:"#FFD25A",a3:"#8FA2FF",pn:"#1A2058",onpn:"#EAF2FF"},nav:["#1A2058","#C9D3FF"],m:"m-rays",k:"Progress garden",t:"12 stars, 3 plants",p:"Grows only from things you actually recorded. Tap a plant to see what earned it.",items:[["First lesson","Seedling"],["7-day practice","Sunflower"],["Book finished","Tree"]],lay:"list",cta:"See achievements"},
+january:{n:"January",id:"New Year Poster",h:"Space Grotesk",b:"Instrument Serif",c:{bg:"#1F3FD1",ink:"#FFFFFF",a1:"#FF7A1A",on1:"#111111",a2:"#FFE04A",a3:"#111111",pn:"#111111",onpn:"#FFFFFF"},nav:["#111111","#FFFFFF"],m:"m-stripes",k:"January reset",t:"START.",p:"Goals for 2027, things to stop postponing, and a reflection at the end of the month.",items:[["2027 goal","Read 12 books"],["Stop postponing","Room clear-out"],["New habit","Evening reading"]],lay:"poster",cta:"Set my goals"}
+};
+const KEYS=Object.keys(T);
+let cur="today",mode="dark",hab=[["Morning routine",0],["Read 10 pages",1],["Brush and floss",0],["Bible reading",1],["Stretch",0]];
+let q=null,wk=0,day=1,flt="All",sel=-1,favs={},ck=[0,0,0];
+const wkTxt=["Learn the magic ring and basic stitches.","Make three practice squares.","Join squares into a small project.","Photograph it and write what you learned."];
+let tasks=[["Maths homework",1,0],["Crochet session",1,0],["Church youth",3,0],["Read 12 pages",2,0]];
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const garm={top:c=>`<svg viewBox="0 0 60 60"><path d="M18 8l-12 9 6 8 6-4v31h24V21l6 4 6-8-12-9-8 4h-8z" fill="${c}"/></svg>`,skirt:c=>`<svg viewBox="0 0 60 60"><path d="M20 8h20l10 46H10z" fill="${c}"/></svg>`,trs:c=>`<svg viewBox="0 0 60 60"><path d="M18 6h24l4 50H33l-3-30-3 30H14z" fill="${c}"/></svg>`,shoe:c=>`<svg viewBox="0 0 60 60"><path d="M6 38l14-4 6-14 8 14 20 6v10H6z" fill="${c}"/></svg>`,bag:c=>`<svg viewBox="0 0 60 60"><path d="M18 22a12 12 0 0 1 24 0" fill="none" stroke="${c}" stroke-width="4"/><rect x="10" y="22" width="40" height="30" rx="5" fill="${c}"/></svg>`};
+const W=[["Navy tee","Tops","top","#2B4C8C","Pairs with the ivory skirt: dark and light contrast. Rust or gold accents sit opposite navy on the colour wheel."],["Ivory skirt","Skirts","skirt","#EFE6D2","A neutral. It works with nearly any top, so try your boldest colour."],["Violet top","Tops","top","#8A55C2","Analogous to the sapphire trousers (both cool, close hues). Gold shoes add a warm contrast."],["Sapphire trousers","Trousers","trs","#12355B","Monochromatic with the navy tee: same hue family, different lightness."],["Gold flats","Shoes","shoe","#D4A24C","Warm metallic. It lifts cool blues and purples."],["Plum bag","Bags","bag","#7B2E5C","A deep accent. Try it with ivory or navy."]];
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return((Math.max(x,y)+.05)/(Math.min(x,y)+.05))};
+function colors(){const t=T[cur];if(cur==="today"&&mode==="light")return {bg:"#F6EDE3",ink:"#1B1230",a1:"#D8402E",on1:"#FFFFFF",a2:"#9A5B00",a3:"#6C4CF1",pn:"#1B1230",onpn:"#F6EDE3"};return t.c}
+function ring(d,n,col){const C=251.3;return `<svg viewBox="0 0 100 100" width="104" height="104"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="12"/><circle cx="50" cy="50" r="40" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*d/n} ${C}" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .6s"/><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor" font-family="var(--head)">${d}/${n}</text></svg>`}
+const V={
+today(){const d=hab.filter(h=>h[1]===1).length,n=hab.filter(h=>h[1]!==2).length;return `<div class="kicker">Wednesday 30 December</div><h1 style="font-size:2.3rem">Good evening,<br><i style="color:var(--a1)">Amara.</i></h1><div class="sp"></div>
+<div style="background:var(--a1);color:var(--on1);border-radius:6px 28px 6px 28px;padding:1rem 1.1rem;display:flex;gap:1rem;align-items:center"><div class="head big">27</div><div><div style="font-size:.8rem;letter-spacing:.1em">DAYS TO</div><b style="font-size:1.15rem">Tablet goal</b><div style="font-size:.85rem">EUR 41 of EUR 97 saved</div></div></div><div class="sp"></div>
+<div style="display:flex;gap:1rem;align-items:center"><div style="color:var(--ink)">${ring(d,n,'var(--a2)')}</div><div style="flex:1"><h3 style="font-size:1.25rem">Habits today</h3><p style="font-size:.85rem;opacity:.8">Tap to complete. Use skip when a day is not right. Skipped habits do not count against you.</p></div></div>
+${hab.map((h,i)=>`<div style="display:flex;align-items:center"><button class="row ${h[1]===1?'on':''} ${h[1]===2?'skp':''}" data-a="hab" data-i="${i}"><span class="tick">${h[1]===1?'&#10003;':''}</span><span class="lbl">${h[0]}${h[1]===2?' (skipped)':''}</span></button><button class="chip" style="margin:0 0 0 .4rem" data-a="skip" data-i="${i}">Skip</button></div>`).join('')}
+<div class="sp"></div><div class="pn" style="background:${mode==='dark'?'#F6EDE3':'#1B1230'};color:${mode==='dark'?'#1B1230':'#F6EDE3'}"><div class="kicker" style="color:${mode==='dark'?'#5B3FD6':'#FFB627'}">Verse of the day</div><p class="head" style="font-size:1.4rem;font-style:italic">Be still, and know that I am God.</p><p style="font-size:.8rem;margin-top:.3rem">Psalm 46:10 (sample)</p></div>
+<div class="sp"></div><div style="display:flex;gap:.6rem"><div class="pn" style="flex:1"><div class="kicker">Weather</div><b style="font-size:1.4rem">9&deg;C</b><div style="font-size:.8rem">Light rain</div></div><div class="pn" style="flex:2"><div class="kicker">Quote</div><i class="head" style="font-size:1rem">Small steps still count.</i></div></div>`},
+academy(){const opts=["Start at the roots","Start at the ends, gently","Use a fine comb on dry hair"];return `<div class="pn" style="margin:-1.2rem -1.1rem 1rem;border-radius:0 0 28px 28px;padding:1.6rem 1.2rem 1.4rem"><div class="kicker">MY LIFE Academy - Hair care</div><h1 style="font-size:2.4rem">Washing natural hair</h1><div style="display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap"><span class="chip" style="background:var(--a3);color:#fff;border-color:var(--a3)">8 min</span><span class="chip" style="color:var(--onpn);border-color:var(--onpn)">6 steps</span></div></div>
+<h2 style="font-size:1.4rem">Why it matters</h2><p style="margin:.3rem 0 1rem;line-height:1.5">Clean, moisturised hair breaks less and is easier to style. Frequency depends on your hair and scalp, so this guide is flexible.</p>
+<h2 style="font-size:1.4rem;margin-bottom:.4rem">Steps</h2>${["Detangle gently from the ends","Wash the scalp, not the lengths","Condition mid-lengths to ends"].map((s,i)=>`<button class="row ${ck[i]?'on':''}" data-a="ck" data-i="${i}"><span class="tick" style="border-radius:50%;font-weight:700">${ck[i]?'&#10003;':i+1}</span><span class="lbl">${s}</span></button>`).join('')}
+<div class="bar2" style="margin:1rem 0"><i style="width:${ck.filter(Boolean).length/3*100}%"></i></div>
+<div class="pn" style="background:var(--a2);color:#26225B"><div class="kicker" style="color:#26225B">Knowledge check</div><b>Where should you start detangling?</b>${opts.map((o,i)=>`<button class="chip" style="display:flex;width:100%;margin:.4rem 0 0;background:${q===i?(i===1?'#26225B':'#fff'):'transparent'};color:${q===i&&i===1?'#fff':'#26225B'};border-color:#26225B" data-a="q" data-i="${i}">${o}</button>`).join('')}<p style="margin-top:.5rem;font-size:.9rem">${q===null?'':q===1?'Yes. Working from the ends avoids pulling knots down onto the roots.':'Not quite. Try again - there is no score.'}</p></div>`},
+planner(){const cur2=tasks.filter(t=>t[1]===day);return `<div class="kicker">This week</div><h1 style="font-size:2.4rem">December</h1><div style="display:flex;justify-content:space-between;margin:1rem 0">${DAYS.map((d,i)=>`<button data-a="day" data-i="${i}" aria-label="${d}" style="width:42px;height:56px;border-radius:21px;border:1.5px solid var(--ink);background:${i===day?'var(--a1)':'transparent'};color:${i===day?'var(--on1)':'var(--ink)'};font:600 .75rem var(--body)">${d[0]}<br>${28+i>31?28+i-31:28+i}</button>`).join('')}</div>
+<h3 style="font-size:1.2rem;margin-bottom:.5rem">${DAYS[day]}</h3>${cur2.length?cur2.map(t=>`<div style="background:${t[2]?'var(--a3)':'var(--a1)'};color:${t[2]?'#1E1E2E':'var(--on1)'};border-radius:12px;padding:.8rem;margin-bottom:.5rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem"><div><b>${t[0]}</b>${t[2]?'<div style="font-size:.75rem">Moved from '+DAYS[t[2]-1]+' - history kept</div>':''}</div><button class="chip" style="margin:0;border-color:currentColor;color:inherit" data-a="mv" data-n="${t[0]}">Move to next day</button></div>`).join(''):'<p style="opacity:.7">Nothing planned. A free day.</p>'}`},
+skills(){return `<div class="kicker" style="color:var(--ink)">My Skills Studio</div><div class="head" style="font-size:5.4rem;font-weight:700;line-height:.85;letter-spacing:-.03em">CRO-<br><span style="color:var(--a1)">CHET</span></div><div style="display:flex;gap:.6rem;margin:1rem 0"><span class="chip" style="background:var(--a3);color:#fff;border-color:var(--a3)">Week ${wk+1}</span><span class="chip" style="border-color:var(--ink)">Learning</span></div>
+<div class="pn" style="padding:1.2rem"><div class="kicker" style="color:var(--a2)">Learning path</div><div style="display:flex;justify-content:space-between">${[0,1,2,3].map(i=>`<button data-a="wk" data-i="${i}" aria-label="Week ${i+1}" style="width:48px;height:48px;border-radius:50%;border:0;font:700 1rem var(--head);background:${i===wk?'var(--a2)':i<wk?'#F2F0EA':'#444'};color:${i===wk||i<wk?'#111':'#fff'}">${i+1}</button>`).join('')}</div><p style="margin-top:.9rem;font-size:1.05rem">${wkTxt[wk]}</p></div>
+<h3 style="font-size:1.3rem;margin:1rem 0 .3rem">Tasks this week</h3>${["Practise magic ring","Watch stitch video","Photo of first square"].map((s,i)=>`<button class="row ${ck[i]?'on':''}" data-a="ck" data-i="${i}"><span class="tick" style="border-radius:4px">${ck[i]?'&#10003;':''}</span><span class="lbl">${s}</span></button>`).join('')}`},
+wardrobe(){const cats=["All","Tops","Skirts","Trousers","Shoes","Bags"],it=W.filter(w=>flt==="All"||w[1]===flt);return `<div class="kicker">The closet</div><h1 style="font-size:2.8rem;font-style:italic;font-weight:500">My Wardrobe</h1><div style="height:1px;background:var(--a1);margin:.8rem 0"></div><div style="overflow-x:auto;white-space:nowrap">${cats.map(c=>`<button class="chip" aria-pressed="${flt===c}" data-a="flt" data-n="${c}">${c}</button>`).join('')}</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.6rem">${it.map(w=>{const i=W.indexOf(w);return `<button data-a="sel" data-i="${i}" style="background:var(--pn);border:${sel===i?'2px solid var(--a1)':'2px solid transparent'};border-radius:4px;padding:.7rem;color:var(--ink);text-align:left;font:inherit;position:relative"><span data-a="fav" data-i="${i}" style="position:absolute;right:.5rem;top:.3rem;font-size:1.2rem;color:var(--a1)">${favs[i]?'&#9829;':'&#9825;'}</span><div style="height:110px">${garm[w[2]](w[3])}</div><div class="head" style="font-size:1.15rem">${w[0]}</div></button>`}).join('')}</div>
+${sel>=0?`<div class="pn" style="margin-top:1rem;background:var(--a1);color:var(--on1)"><b>Why it works</b><p style="margin-top:.3rem">${W[sel][4]}</p><p style="font-size:.8rem;margin-top:.4rem">Suggestions only. Try anything.</p></div>`:'<p style="margin-top:1rem;opacity:.8;font-size:.9rem">Tap an item to see colour-matching ideas.</p>'}`}
+};
+function generic(t,c){let h=`<div class="${t.m||''}" style="margin:-1.2rem -1.1rem 1rem;padding:1.6rem 1.2rem;background-color:var(--a1);color:var(--on1);border-radius:0 0 30px 30px;min-height:190px"><div class="kicker" style="color:var(--on1)">${t.k}</div><h1 style="font-size:${t.lay==='poster'?'4.8rem':'2.4rem'};${t.lay==='poster'?'text-transform:uppercase;letter-spacing:-.03em':''}${t.lay==='verse'?'text-align:center;font-style:italic;font-weight:500':''}">${t.t}</h1></div><p style="line-height:1.5;margin-bottom:1rem;${t.lay==='verse'?'text-align:center':''}">${t.p}</p>`;
+if(t.lay==="list"||t.lay==="poster")h+=t.items.map((x,i)=>`<div class="row"><span class="head" style="font-size:1.8rem;color:var(--a2);width:2rem">${i+1}</span><div style="flex:1">${x[0]}</div><span style="opacity:.75;font-size:.85rem">${x[1]}</span></div>`).join('');
+if(t.lay==="shelf")h+=`<div style="display:flex;gap:.3rem;align-items:flex-end;height:130px;border-bottom:6px solid var(--a1);margin-bottom:1rem">${["#8C2F39","#C9A24D","#2D4A6B","#E7D7B0","#5A3A6B","#C45A68","#3B6B5A"].map((x,i)=>`<i style="flex:1;height:${70+(i*37%55)}px;background:${x};border-radius:3px 3px 0 0"></i>`).join('')}</div>`+t.items.map(x=>`<div class="row"><div style="flex:1">${x[0]}</div><span style="opacity:.8">${x[1]}</span></div>`).join('');
+if(t.lay==="ledger")h+=`<div class="pn"><div class="kicker">Saved so far</div><div class="head big" style="font-size:3.4rem">EUR ${t.num}</div><div class="bar2" style="margin:.6rem 0"><i style="width:${t.num/t.goal*100}%"></i></div><div style="font-size:.85rem">of EUR ${t.goal} - ${Math.round(t.num/t.goal*100)}%</div></div><div class="sp"></div>`+t.items.map(x=>`<div class="row"><div style="flex:1;font-family:var(--body)">${x[0]}</div><b style="color:var(--a2)">${x[1]}</b></div>`).join('');
+if(t.lay==="board")h+=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem">${t.items.map((x,i)=>`<div style="aspect-ratio:${i%2?'1/1.3':'1/1'};background:${x};border-radius:${i%3?'4px':'40px 4px 40px 4px'};border:1px solid #0002"></div>`).join('')}</div><p style="font:.75rem var(--body);margin-top:.5rem;opacity:.7">${t.items.join(' &middot; ')}</p>`;
+if(t.lay==="verse")h+=`<div style="text-align:center;margin:1rem 0"><span style="font-size:2rem;color:var(--a1)">&#10022;</span></div>`;
+return h+`<div class="sp"></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn">${t.cta}</button><button class="btn ghost">Later</button></div>`}
+function info(c){const t=T[cur],k=["bg","a1","a2","a3","pn"];$("#info").innerHTML=`<b>${t.n}: ${t.id}</b><div class="sw">${k.map(x=>`<i style="background:${c[x]}"></i>`).join('')}</div><table><tr><td>Headings</td><td>${t.h}</td></tr><tr><td>Body</td><td>${t.b}</td></tr><tr><td>Text on background</td><td>${cr(c.ink,c.bg).toFixed(1)}:1 ${cr(c.ink,c.bg)>=4.5?'AA pass':'check'}</td></tr><tr><td>Button text</td><td>${cr(c.on1,c.a1).toFixed(1)}:1 ${cr(c.on1,c.a1)>=4.5?'AA pass':'check'}</td></tr></table><p style="margin-top:.5rem">Placeholder content only. Photos and illustrations are added later.</p>`}
+function render(anim){const t=T[cur],c=colors(),s=$("#stage");const st={"--bg":c.bg,"--ink":c.ink,"--a1":c.a1,"--on1":c.on1,"--a2":c.a2,"--a3":c.a3,"--pn":c.pn,"--onpn":c.onpn,"--head":"'"+t.h+"'","--body":"'"+t.b+"'"};for(const k in st)s.style.setProperty(k,st[k]);
+const n=document.documentElement.style;n.setProperty("--navbg",t.nav[0]);n.setProperty("--navfg",t.nav[1]);document.querySelector(".nav").style.setProperty("--a1",c.a1);document.querySelector(".nav").style.setProperty("--on1",c.on1);
+s.innerHTML=V[cur]?V[cur]():generic(t,c);if(anim){s.classList.remove("fade");void s.offsetWidth;s.classList.add("fade")}
+$("#ttl").textContent=t.n+" - "+t.id;$("#mode").style.visibility=cur==="today"?"visible":"hidden";document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-current",b.dataset.k===cur));info(c);document.querySelector("meta[name=theme-color]").content=c.bg}
+function go(k){cur=k;render(true);window.scrollTo(0,0);const b=document.querySelector('#chips button[data-k="'+k+'"]');b&&b.scrollIntoView({inline:"center",block:"nearest"})}
+$("#chips").innerHTML=KEYS.map(k=>`<button data-k="${k}" role="tab">${T[k].n}</button>`).join("");
+$("#chips").onclick=e=>{const k=e.target.dataset.k;k&&go(k)};
+$("#prev").onclick=()=>go(KEYS[(KEYS.indexOf(cur)+KEYS.length-1)%KEYS.length]);
+$("#next").onclick=()=>go(KEYS[(KEYS.indexOf(cur)+1)%KEYS.length]);
+$("#mode").onclick=()=>{mode=mode==="dark"?"light":"dark";render(false)};
+$("#stage").onclick=e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,i=+el.dataset.i;
+if(a==="hab")hab[i][1]=hab[i][1]===1?0:1;
+else if(a==="skip")hab[i][1]=hab[i][1]===2?0:2;
+else if(a==="ck")ck[i]=ck[i]?0:1;
+else if(a==="q")q=i;
+else if(a==="day")day=i;
+else if(a==="wk")wk=i;
+else if(a==="flt"){flt=el.dataset.n;sel=-1}
+else if(a==="fav"){e.stopPropagation();favs[i]=!favs[i]}
+else if(a==="sel")sel=i;
+else if(a==="mv"){const t=tasks.find(x=>x[0]===el.dataset.n);if(t&&t[1]<6){t[2]=t[1]+1;t[1]=t[1]+1}day=Math.min(day+1,6)}
+render(false)};
+render(true);
+</script>
+</body>
+</html>
